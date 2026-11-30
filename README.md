@@ -110,7 +110,7 @@ real cost. All timings are **simulated**; providers are **stubs**.
 - **macOS: not tested.** CI covers Ubuntu and Windows only.
 - **Real LLM provider: not tested.** Stubs only. The local HTTP integration tests use a
   controllable local server; they are not evidence of real-model integration.
-- **Load behaviour: not tested.** Concurrency was tested with up to 5 simultaneous requests on
+- **Load behaviour: not tested.** Concurrent half-open recovery was tested with up to 32 simulated requests on
   one event loop.
 
 **Inherent limits:**
@@ -211,3 +211,9 @@ request ID, exception type and call-site frames only, never exception text.
 ## License
 
 [MIT](LICENSE). Copyright 2026 Ryan J. Bush.
+
+## Concurrent half-open recovery
+
+A deterministic ASGI burst of 32 requests admitted one primary recovery probe. The other 31 requests completed on the approved fallback. All 32 returned HTTP 200 with the matching request ID and used one provider call each. An eight-request burst produced one probe and seven fallback calls. Both runs started with an open circuit and ended closed. These are simulated event-loop results. They do not estimate real provider throughput or wall-clock latency.
+
+Run `python -m gateway.concurrent_recovery`. See the [predeclared protocol](evidence/concurrent-recovery-protocol.md) and [recorded results](evidence/concurrent-recovery-v1.json).
