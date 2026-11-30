@@ -1,0 +1,3 @@
+# Concurrent recovery protocol v1
+
+Use the existing simulated event loop, default policy, ASGI request path and stub providers. For each burst size (8 and 32), start with a fresh gateway. One request trips the primary circuit with two 503 responses. Wait through the configured cool-down, then submit distinct request IDs together. The half-open primary probe has a 300 ms simulated delay. Other requests may use the approved fallback. Require one recovery probe, one call per burst request, matching request IDs, HTTP 200 for each response and a closed primary circuit afterward. Check per-request call and deadline limits. No model, wall-clock load or production throughput is measured.
