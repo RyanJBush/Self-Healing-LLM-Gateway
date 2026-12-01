@@ -1,0 +1,28 @@
+[
+  {
+    "requests": 8,
+    "http_200": 8,
+    "matching_request_ids": 8,
+    "primary_probe_calls": 1,
+    "fallback_calls": 7,
+    "total_calls": 8,
+    "one_call_each": true,
+    "state_before_cooldown": "open",
+    "state_after_burst": "closed",
+    "budget_checks": true,
+    "passed": true
+  },
+  {
+    "requests": 32,
+    "http_200": 32,
+    "matching_request_ids": 32,
+    "primary_probe_calls": 1,
+    "fallback_calls": 31,
+    "total_calls": 32,
+    "one_call_each": true,
+    "state_before_cooldown": "open",
+    "state_after_burst": "closed",
+    "budget_checks": true,
+    "passed": true
+  }
+]
