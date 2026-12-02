@@ -217,3 +217,5 @@ request ID, exception type and call-site frames only, never exception text.
 A deterministic ASGI burst of 32 requests admitted one primary recovery probe. The other 31 requests completed on the approved fallback. All 32 returned HTTP 200 with the matching request ID and used one provider call each. An eight-request burst produced one probe and seven fallback calls. Both runs started with an open circuit and ended closed. These are simulated event-loop results. They do not estimate real provider throughput or wall-clock latency.
 
 Run `python -m gateway.concurrent_recovery`. See the [predeclared protocol](evidence/concurrent-recovery-protocol.md) and [recorded results](evidence/concurrent-recovery-v1.json).
+
+CI runs `python -m gateway.concurrent_recovery` on every matrix job, and `tests/test_concurrent_recovery.py` asserts that `main()` returns 0 and that its output equals the recorded JSON exactly. Every recorded field is a count, a boolean or a breaker state, so none is run-specific. With that test the suite has 383 tests (`python -m pytest -q`: 383 passed, Windows, Python 3.13, December 1, 2026).

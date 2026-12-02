@@ -25,6 +25,8 @@ jobs:
         run: python -m pytest -q
       - name: Deterministic acceptance report (exits non-zero on any failed assertion)
         run: python -m gateway.acceptance --json acceptance-report.json
+      - name: Concurrent half-open recovery bursts (exits non-zero on any failed check)
+        run: python -m gateway.concurrent_recovery
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: acceptance-report-${{ matrix.os }}-py${{ matrix.python }}
