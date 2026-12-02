@@ -222,6 +222,9 @@ def main() -> int:
             shutil.copytree(ROOT / "tests", d / "tests", ignore=shutil.ignore_patterns("__pycache__"))
             for f in ("pyproject.toml", "openapi.yaml"):
                 shutil.copy(ROOT / f, d / f)
+            # tests/test_concurrent_recovery.py compares against this recorded result.
+            (d / "evidence").mkdir()
+            shutil.copy(ROOT / "evidence" / "concurrent-recovery-v1.json", d / "evidence")
             return d
 
         code, _ = run_suite(fresh("baseline"), args.full)
