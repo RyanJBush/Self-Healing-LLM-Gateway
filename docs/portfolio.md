@@ -26,7 +26,7 @@ requests using **11 provider calls**; a direct-primary baseline completed **2/7*
 These are stub results with simulated request timings, not real-provider reliability,
 latency, or cost claims.
 
-The published suite contains **382 passing tests**, including real local HTTP timeout and
+The published suite contains **383 passing tests** (382 at the v0.2.2 publication, plus a concurrent-recovery regression test), including real local HTTP timeout and
 client-disconnect checks. Independent review found and verified fixes for an unbounded
 retry sleeper and exception messages leaking into logs.
 
